@@ -195,6 +195,57 @@ button {
   background: #000;
 }
 
+/* 加载中过渡界面：转圈动画 + 加载中... */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 40%, #0a1727, #04070d 70%);
+}
+
+.loading-screen[hidden] {
+  display: none;
+}
+
+.loading-spinner {
+  width: clamp(40px, 10vw, 56px);
+  height: clamp(40px, 10vw, 56px);
+  border: 3px solid rgba(125, 211, 252, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: loading-spin 0.9s linear infinite;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin: 0;
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #bfe6ff;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+/* 固定宽度，点的数量变化时文字不左右晃动 */
+.loading-dots {
+  display: inline-block;
+  width: 1.4em;
+  text-align: left;
+}
+
 /* 手机横屏：视频铺满屏幕 */
 @media (orientation: landscape) and (pointer: coarse) {
   .bgm-video {
