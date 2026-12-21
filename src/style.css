@@ -1,0 +1,228 @@
+:root {
+  color-scheme: dark;
+  --bg: #04070d;
+  --border: rgba(125, 211, 252, 0.22);
+  --border-strong: rgba(125, 211, 252, 0.48);
+  --text: #e6f1ff;
+  --muted: #8ba3bd;
+  --primary: #38bdf8;
+  --primary-dark: #0ea5e9;
+  --accent: #67e8f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  background: transparent;
+  color: var(--text);
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 全屏背景图：保持深色科技感滤镜 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("./assets/background.jpg") center / cover no-repeat;
+  filter: saturate(0.8) hue-rotate(192deg) brightness(0.85) contrast(1.18);
+  transform: scale(1.03);
+}
+
+/* 叠层：中心冷光、网格与上下压暗 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(56, 189, 248, 0.1), transparent 58%),
+    linear-gradient(rgba(125, 211, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(3, 7, 13, 0.28), rgba(2, 5, 10, 0.68));
+  background-size: auto, 44px 44px, 44px 44px, auto;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 开始界面：覆盖在最上层，展示清晰背景，元素从上方落下 */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.start-screen[hidden] {
+  display: none;
+}
+
+.start-screen.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+.start-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  animation: start-drop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes start-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50vh);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.button {
+  padding: 13px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+/* 深蓝低饱和开始按钮（首页唯一元素） */
+.button.start-button {
+  margin-top: 0;
+  padding: clamp(18px, 4.5vw, 24px) clamp(56px, 14vw, 96px);
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  border-radius: 14px;
+  background: rgba(14, 36, 58, 0.78);
+  border-color: rgba(125, 211, 252, 0.38);
+  color: #d6e8fa;
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(186, 230, 253, 0.12);
+  animation: start-button-pulse 2.4s ease-in-out infinite;
+}
+
+.button.start-button:hover:not(:disabled) {
+  background: rgba(24, 54, 84, 0.82);
+  border-color: rgba(125, 211, 252, 0.5);
+  box-shadow:
+    0 0 16px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(186, 230, 253, 0.16);
+}
+
+.button.start-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@keyframes start-button-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(56, 189, 248, 0.12),
+      inset 0 1px 0 rgba(186, 230, 253, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 16px rgba(56, 189, 248, 0.24),
+      inset 0 1px 0 rgba(186, 230, 253, 0.14);
+  }
+}
+
+/* 视频页面：点击开始后全屏播放视频，无其他内容 */
+.video-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-screen[hidden] {
+  display: none;
+}
+
+.bgm-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* 手机横屏：视频铺满屏幕 */
+@media (orientation: landscape) and (pointer: coarse) {
+  .bgm-video {
+    object-fit: cover;
+  }
+}
+
+/* 手机竖屏 + 横屏视频：整块顺时针旋转 90° 铺满屏幕（与源项目竖屏旋转思路一致） */
+@media (orientation: portrait) and (max-width: 768px) {
+  .video-screen.is-landscape {
+    inset: auto;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    height: 100vw;
+    width: 100dvh;
+    transform: rotate(90deg);
+    transform-origin: 0 0;
+  }
+
+  .video-screen.is-landscape .bgm-video {
+    object-fit: cover;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .button.start-button {
+    padding: clamp(12px, 3vw, 16px) clamp(48px, 12vw, 72px);
+    font-size: clamp(20px, 5vw, 26px);
+  }
+}
