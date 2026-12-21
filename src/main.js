@@ -32,6 +32,7 @@ startScreen.append(startContent);
 const bgmVideo = document.createElement('video');
 bgmVideo.className = 'bgm-video';
 bgmVideo.src = './src/assets/bgm.mp4';
+bgmVideo.poster = './src/assets/background.webp';
 bgmVideo.preload = 'auto';
 bgmVideo.loop = true;
 // 移动端（iOS Safari / 微信等）必须内联播放，避免点击后弹出原生全屏播放器
