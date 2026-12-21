@@ -31,7 +31,6 @@ startScreen.append(startContent);
 
 const bgmVideo = document.createElement('video');
 bgmVideo.className = 'bgm-video';
-bgmVideo.src = './src/assets/bgm.mp4';
 bgmVideo.poster = './src/assets/background.webp';
 bgmVideo.preload = 'auto';
 bgmVideo.loop = true;
@@ -40,6 +39,16 @@ bgmVideo.playsInline = true;
 bgmVideo.setAttribute('playsinline', '');
 bgmVideo.setAttribute('webkit-playsinline', '');
 bgmVideo.setAttribute('x5-playsinline', '');
+
+// 国内访问 GitHub Pages 较慢：优先走 CDN / 镜像，失败时自动回退到本地文件
+const videoSources = [
+  'https://cdn.jsdelivr.net/gh/Cifer2544/trick@main/src/assets/bgm.mp4',
+  'https://gh-proxy.com/https://raw.githubusercontent.com/Cifer2544/trick/main/src/assets/bgm.mp4',
+  'https://fastly.jsdelivr.net/gh/Cifer2544/trick@main/src/assets/bgm.mp4',
+  './src/assets/bgm.mp4',
+];
+let sourceIndex = 0;
+let started = false;
 
 const videoScreen = createElement('main', 'video-screen');
 videoScreen.id = 'video-screen';
@@ -61,7 +70,21 @@ if (bgmVideo.readyState >= 1) {
   syncVideoOrientation();
 }
 
-let started = false;
+/** 切换视频源；已点击过开始则自动继续播放。 */
+function loadVideoSource(index) {
+  sourceIndex = index;
+  bgmVideo.src = videoSources[index];
+  bgmVideo.load();
+  if (started) {
+    playVideo();
+  }
+}
+
+bgmVideo.addEventListener('error', () => {
+  if (sourceIndex < videoSources.length - 1) {
+    loadVideoSource(sourceIndex + 1);
+  }
+});
 
 /** 播放视频；若被浏览器拦截，则在下一次点击屏幕时重试。 */
 function playVideo() {
@@ -80,6 +103,8 @@ function playVideo() {
     );
   });
 }
+
+loadVideoSource(0);
 
 /** 点击开始游戏：首页淡出并隐藏，直接全屏播放视频（带声音）。 */
 startButton.addEventListener('click', () => {
